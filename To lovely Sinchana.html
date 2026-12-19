@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>To lovely Sinchana</title>
+<meta name="claude:search" content="A cute romantic quiz for Sinchana from Puranjay. Answer questions about your name, your boyfriend and your dates to earn waffles, then unlock a land of waffles, puppies and kittens. Pastel pink and butter yellow, playful, works on phone and desktop.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffe9ee;--bg2:#fff4d6;--card:#fffafb;--ink:#4a2332;--soft:#8c5468;--pink:#ff7aa2;--pinkd:#e0457a;--waf:#f2b25c;--ok:#4caf7a;--bad:#e0457a;--line:#ffc5d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2b1620;--bg2:#33211a;--card:#3b2230;--ink:#ffe9ef;--soft:#e7aebf;--line:#6b3a50;--pinkd:#ff8fb3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2b1620;--bg2:#33211a;--card:#3b2230;--ink:#ffe9ef;--soft:#e7aebf;--line:#6b3a50;--pinkd:#ff8fb3}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2));overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 90px;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.title{font-family:'Fraunces',Georgia,serif;font-size:1.05rem;color:var(--soft);font-style:italic}
+.bag{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;display:flex;gap:6px;align-items:center;min-height:40px}
+.bag.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.25)}}
+.dots{display:flex;gap:6px;justify-content:center;margin:18px 0 6px}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--pink)}
+.dots i.done{background:var(--ok)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px 20px;margin-top:10px;text-align:center;box-shadow:0 10px 0 var(--line)}
+.big{font-size:3.2rem;line-height:1}
+h1,h2{font-family:'Fraunces',Georgia,serif;margin:10px 0 6px;line-height:1.15}
+h1{font-size:2.1rem}h2{font-size:1.7rem}
+p{color:var(--soft);margin:6px 0 16px;font-weight:600}
+input{width:100%;font:inherit;font-weight:800;font-size:1.2rem;text-align:center;padding:14px;border-radius:18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-bottom:12px}
+input:focus,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.opts{display:grid;gap:10px}
+button{font:inherit;font-weight:800;font-size:1.05rem;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:14px;min-height:52px;cursor:pointer;transition:transform .12s}
+button:active{transform:scale(.97)}
+button.go{background:var(--pink);border-color:var(--pinkd);color:#fff;width:100%}
+button.right{background:var(--ok);border-color:var(--ok);color:#fff}
+button.wrong{background:var(--bad);border-color:var(--bad);color:#fff;animation:shake .4s}
+button:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.msg{min-height:1.6em;margin-top:14px;font-weight:800}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--pinkd)}
+.floaty{position:fixed;font-size:1.6rem;animation:rise 4s linear forwards;z-index:0;pointer-events:none}
+@keyframes rise{from{transform:translateY(0);opacity:1}to{transform:translateY(-110vh);opacity:0}}
+footer{position:fixed;left:0;right:0;bottom:0;text-align:center;padding:12px 10px calc(12px + env(safe-area-inset-bottom,0px));font-family:'Fraunces',Georgia,serif;font-style:italic;color:var(--soft);background:linear-gradient(transparent,var(--bg) 60%);z-index:2}
+.land{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.pet{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:12px 4px;animation:bob 2.4s ease-in-out infinite}
+.pet b{display:block;font-size:2.6rem;line-height:1.1}
+.pet span{font-size:.85rem;font-weight:800;color:var(--soft)}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.hide{display:none}
+.rate{text-align:left}.rate label{display:block;font-weight:800;margin-top:10px}.rate input{padding:0;border:0;margin:6px 0 8px;height:30px;accent-color:var(--pink);background:transparent}
+.scene{position:relative;height:64vh;min-height:400px;border-radius:26px;overflow:hidden;margin:16px 0;background:linear-gradient(#bfe6ff,#ffe3f0 65%,#fff2c9);border:2px solid var(--line);touch-action:manipulation}
+.sun{position:absolute;top:14px;right:16px;width:80px;height:80px;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 10px,#d98e32 10px 12px),repeating-linear-gradient(90deg,transparent 0 10px,#d98e32 10px 12px),#f2b25c;box-shadow:0 0 40px #ffd37a;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rainbow{position:absolute;left:0;right:0;top:30px;height:270px;opacity:.75;background:radial-gradient(circle 260px at 50% 100%,transparent 170px,#ff8fa8 170px 185px,#ffcf6b 185px 200px,#9be3a6 200px 215px,#8fd0ff 215px 230px,#c9a8ff 230px 245px,transparent 245px)}
+.hill{position:absolute;bottom:-60px;border-radius:50%;height:170px}
+.h1{left:-10%;width:60%;background:#ffb6cd}.h2{right:-10%;width:65%;background:repeating-linear-gradient(0deg,transparent 0 14px,#d98e32 14px 16px),repeating-linear-gradient(90deg,transparent 0 14px,#d98e32 14px 16px),#f2b25c}.h3{left:25%;width:55%;height:140px;background:#a8e6b8}
+.crit{position:absolute;font-size:2.6rem;cursor:pointer;user-select:none;z-index:2;transition:left 3s ease-in-out,top 3s ease-in-out;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 4px 2px rgba(0,0,0,.18))}
+.bub{position:absolute;z-index:5;background:#fff;color:#4a2332;border-radius:14px;padding:4px 10px;font-weight:800;font-size:.85rem;white-space:nowrap;transform:translate(-50%,-130%);animation:bubble 1.4s forwards;pointer-events:none}
+@keyframes bubble{to{opacity:0;margin-top:-34px}}
+.letter{background:var(--bg);border:2px dashed var(--line);border-radius:22px;padding:8px 16px 18px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .scene{background:linear-gradient(#241a46,#4a2a55 65%,#5a3a40)}}
+:root[data-theme="dark"] .scene{background:linear-gradient(#241a46,#4a2a55 65%,#5a3a40)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (min-width:600px){.opts.two{grid-template-columns:1fr 1fr}.wrap{padding-top:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="title">for Sinchana, with love</div><div class="bag" id="bag" aria-live="polite">🧇 <span id="wc">0</span></div></header>
+  <div class="dots" id="dots"></div>
+  <div class="card" id="card"></div>
+</div>
+<footer>To lovely Sinchana, from Puranjay 💌</footer>
+<script>
+var Q=[
+ {t:'text',e:'🌸',q:'Who are you?',h:'Type your name to begin.'},
+ {e:'💘',q:'Who’s your boyfriend?',a:'Puranjay',o:['Puranjay','Rohan','Aarav','Karthik']},
+ {e:'💍',q:'Who’s your future husband?',a:'Puranjay',o:['Vihaan','Puranjay','Arjun','Dev']},
+ {e:'🎂',q:'When is your birthday?',a:'31 March 2007',o:['13 March 2007','31 March 2007','31 May 2006','3 April 2007']},
+ {e:'🥂',q:'When is our anniversary?',a:'9 March 2026',o:['19 March 2026','9 March 2025','9 March 2026','9 April 2026']},
+ {e:'✨',q:'When did we meet?',a:'16 August 2025',o:['16 August 2025','6 August 2025','16 September 2025','18 August 2025']},
+ {e:'🐾',q:'Who’s your favourite pet?',a:'Puppies',o:['Kitties','Puppies','Bunnies','Hamsters']},
+ {e:'🎬',q:'What’s your favourite movie?',a:'Project Hail Mary',o:['Titanic','The Notebook','Project Hail Mary','Interstellar']},
+ {t:'rate',e:'👑',q:'Rate yourself'},
+ {e:'🐶',q:'Which puppy do you want in the future?',any:1,o:['Golden Retriever','Pomeranian','Husky','Corgi']}
+];
+var i=0,w=0,pick='',card=document.getElementById('card');
+function shuffle(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
+function dots(){var d='';for(var j=0;j<Q.length;j++)d+='<i class="'+(j<i?'done':j==i?'on':'')+'"></i>';document.getElementById('dots').innerHTML=d}
+function setW(n){w=Math.max(0,n);var b=document.getElementById('bag');document.getElementById('wc').textContent=w;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function rain(em){for(var j=0;j<7;j++){var s=document.createElement('div');s.className='floaty';s.textContent=em;s.style.left=Math.random()*92+'%';s.style.bottom='-30px';s.style.animationDelay=(Math.random()*.6)+'s';document.body.appendChild(s);setTimeout(function(x){x.remove()}.bind(null,s),5000)}}
+function show(){
+ if(i>=Q.length)return land();
+ dots();var q=Q[i];
+ if(q.t==='text'){
+  card.innerHTML='<div class="big">'+q.e+'</div><h1>'+q.q+'</h1><p>'+q.h+'</p><input id="nm" autocomplete="off" placeholder="your name" aria-label="Your name"><button class="go" id="gb">Continue</button><div class="msg" id="m" aria-live="polite"></div>';
+  var nm=document.getElementById('nm');
+  function chk(){var v=nm.value.toLowerCase().replace(/[^a-z]/g,'');
+   if(v==='sinchana'||v==='sinchanark'){document.getElementById('m').className='msg ok';document.getElementById('m').textContent='Hi Sinchana! 💖';rain('💖');setTimeout(function(){i++;show()},900)}
+   else{document.getElementById('m').className='msg bad';document.getElementById('m').textContent='Hmm, that’s not you. Try again 🥺'}}
+  document.getElementById('gb').onclick=chk;nm.onkeydown=function(e){if(e.key==='Enter')chk()};nm.focus();return}
+ if(q.t==='rate'){var L=['Pretty','Smart','Beautiful','Kind','Funny'],h='<div class="big">'+q.e+'</div><h2>'+q.q+'</h2><p>Slide each one all the way to how amazing you are.</p><div class="rate">';
+  L.forEach(function(n,k){h+='<label for="r'+k+'">How '+n.toLowerCase()+' are you? <b id="v'+k+'">50</b>/100</label><input type="range" id="r'+k+'" min="0" max="100" value="50">'});
+  card.innerHTML=h+'</div><button class="go" id="gb">Submit</button><div class="msg" id="m" aria-live="polite"></div>';
+  var rs=document.querySelectorAll('.rate input');rs.forEach(function(r,k){r.oninput=function(){document.getElementById('v'+k).textContent=r.value}});
+  document.getElementById('gb').onclick=function(){var m=document.getElementById('m'),all=true;rs.forEach(function(r){if(+r.value<100)all=false});
+   if(!all){setW(w-1);m.className='msg bad';m.textContent='Wrong answer 🥺 −1 waffle. You are 100 in everything, so slide them all to 100!'}
+   else{setW(w+1);m.className='msg ok';m.textContent='Exactly right! +1 waffle 🧇';rain('👑');this.disabled=true;setTimeout(function(){i++;show()},1200)}};return}
+ var html='<div class="big">'+q.e+'</div><h2>'+q.q+'</h2><div class="opts'+(/\d/.test(q.a)?' two':'')+'" id="os">';
+ shuffle(q.o).forEach(function(o){html+='<button data-v="'+o+'">'+o+'</button>'});
+ card.innerHTML=html+'</div><div class="msg" id="m" aria-live="polite"></div>';
+ var m=document.getElementById('m');
+ document.querySelectorAll('#os button').forEach(function(b){b.onclick=function(){
+  if(q.any){pick=b.dataset.v;b.className='right';setW(w+1);m.className='msg ok';m.textContent='Aww, a '+pick+'! We’ll get one together. +1 waffle 🧇';rain('🐶');
+   document.querySelectorAll('#os button').forEach(function(x){x.disabled=true});
+   setTimeout(function(){i++;show()},1500)}
+  else if(b.dataset.v===q.a){b.className='right';setW(w+1);m.className='msg ok';m.textContent='Yesss! +1 waffle 🧇';rain('🧇');
+   document.querySelectorAll('#os button').forEach(function(x){x.disabled=true});
+   setTimeout(function(){i++;show()},1100)}
+  else{b.className='wrong';b.disabled=true;setW(w-1);m.className='msg bad';m.textContent='Oops, −1 waffle 🥺 Try again!'}}})
+}
+function land(){
+ i=Q.length;dots();rain('🧇');document.querySelector('.wrap').style.maxWidth='900px';
+ var C=['🐶','🐱','🐰','🐹','🐻','🐼','🦊','🐩','🐈','🐕','🧇','🧇','🧇','🥞','🐾','🍓','🐶','🐱','🧇','🐰','🐕‍🦺'],P=['woof! 🐶','meow 💕','Sinchana!! 🥹','boop!','*wiggles*','you’re the cutest','purrrr','Puranjay loves you','*happy spin*'],pets=0;
+ card.innerHTML='<div class="big">🎉</div><h1>Welcome to Waffle Land</h1><p>Tap the puppies, kitties and waffles. You’re carrying <b id="lw">'+w+'</b> waffle'+(w==1?'':'s')+' 🧇 and you’ve made <b id="lp">0</b> friends happy.</p><div class="scene" id="sc"><div class="sun"></div><div class="rainbow"></div><div class="hill h1"></div><div class="hill h2"></div><div class="hill h3"></div></div><div class="letter"><h2>For you, Sinchana</h2><p>Your future '+pick+' is already waiting here, wagging its tail. Thank you for every answer, every smile, and every day since 16 August 2025. I love you so much. 💕</p><p><b>– Puranjay</b></p><button class="go" id="sh">Shower me with waffles 🧇</button></div>';
+ var sc=document.getElementById('sc'),cr=[];
+ function bub(x,y,t){var b=document.createElement('div');b.className='bub';b.textContent=t;b.style.left=x+'px';b.style.top=y+'px';sc.appendChild(b);setTimeout(function(){b.remove()},1500)}
+ function place(el){el.style.left=(4+Math.random()*84)+'%';el.style.top=(12+Math.random()*58)+'%'}
+ C.forEach(function(c,k){var el=document.createElement('div');el.className='crit';el.textContent=c;el.style.animationDelay=(k*.15)+'s';place(el);
+  el.onclick=function(e){var r=sc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;pets++;document.getElementById('lp').textContent=pets;
+   if(c==='🧇'||c==='🥞'){setW(w+1);document.getElementById('lw').textContent=w;bub(x,y,'+1 waffle 🧇')}
+   else bub(x,y,P[Math.floor(Math.random()*P.length)]);
+   bub(x+22,y+14,'💖💖');place(el)};
+  sc.appendChild(el);cr.push(el)});
+ setInterval(function(){cr.forEach(function(el){if(Math.random()<.7)place(el)})},3000);
+ document.getElementById('sh').onclick=function(){rain('🧇');rain('🧇');rain('🐶');rain('🐱');rain('💖')};
+ setInterval(function(){rain(['🐶','🐱','🧇','💖','✨'][Math.floor(Math.random()*5)])},2200);
+}
+function landOld(){
+ dots();rain('🧇');var bonus=9-w;w=9;setW(9);
+ var p=[['🧇','waffle'],['🐶','puppy'],['🐱','kitty'],['🐩','fluffy'],['😺','smiley'],['🥞','pancake'],['🐕','woof'],['🐈','meow'],['🍓','berry']];
+ var g='';p.forEach(function(x,k){g+='<div class="pet" style="animation-delay:'+(k*.2)+'s"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'});
+ card.innerHTML='<div class="big">🎉</div><h1>Welcome to Waffle Land</h1><p>You answered everything, Sinchana! A bonus of <b>+'+bonus+'</b> waffles tops you up to <b>9 waffles</b> 🧇</p><div class="land">'+g+'</div><p>Your future '+pick+' is already here wagging at you, with every other puppy and kitty. I can’t wait to meet them with you. I love you. 💕<br>– Puranjay</p>';
+ setInterval(function(){rain(['🐶','🐱','🧇','💖'][Math.floor(Math.random()*4)])},2500);
+}
+show();
+</script>
+</body>
+</html>
