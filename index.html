@@ -107,11 +107,14 @@ function song(t0){CH.forEach(function(k,b){var tb=t0+b*3.2,c=T[k];c.forEach(func
  [0,1,2,1,2,1,0,1].forEach(function(x,j){tone(mf(c[x]),tb+j*.4,1,.02)});
  M[b].forEach(function(n){var f=mf(n[0]),s=tb+n[1]*.4,d=n[2]*.4+.5;tone(f,s,d,.05);tone(f*2,s,d*.5,.008)})})}
 function sched(){while(nextT<AC.currentTime+30){song(nextT);nextT+=51.2}}
-function startMusic(){audio();if(!AC||started)return;started=true;nextT=AC.currentTime+.1;sched();setInterval(sched,5000);var h=document.getElementById('hint');if(h)h.remove()}
-['pointerdown','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,startMusic)});
+var au=new Audio('music.mp3'),useFile=false;au.loop=true;au.volume=.6;au.preload='auto';
+function synth(){if(!AC)return;nextT=AC.currentTime+.1;sched();setInterval(sched,5000)}
+function startMusic(){if(started)return;started=true;audio();var h=document.getElementById('hint');if(h)h.remove();
+ var p=au.play();if(p&&p.then)p.then(function(){useFile=true}).catch(function(e){if(e&&e.name==='NotAllowedError'){started=false}else synth()});else synth()}
+['pointerdown','keydown','touchstart','touchend','click'].forEach(function(ev){document.addEventListener(ev,startMusic)});
 var mb=document.getElementById('mu');
 mb.addEventListener('pointerdown',function(e){e.stopPropagation()});mb.addEventListener('touchstart',function(e){e.stopPropagation()});
-mb.onclick=function(){if(!started){startMusic();return}var on=master.gain.value>0;master.gain.value=on?0:.5;this.textContent=on?'🔇':'🎵'};
+mb.onclick=function(){if(!started){startMusic();return}var on=!au.muted&&master.gain.value>0;au.muted=on;master.gain.value=on?0:.5;this.textContent=on?'🔇':'🎵'};
 function shuffle(a){a=a.slice();for(var j=a.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=a[j];a[j]=a[k];a[k]=t}return a}
 function dots(){var d='';for(var j=0;j<Q.length;j++)d+='<i class="'+(j<i?'done':j==i?'on':'')+'"></i>';document.getElementById('dots').innerHTML=d}
 function setW(n){w=Math.max(0,n);var b=document.getElementById('bag');document.getElementById('wc').textContent=w;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
